@@ -2,8 +2,8 @@ name: Check OCA Upstream Updates
 
 on:
   schedule:
-    # Run every Monday at 9 AM UTC
-    - cron: '0 9 * * 1'
+    # Run on the first Monday of every month at 9 AM UTC
+    - cron: '0 9 1-7 * 1'
   workflow_dispatch:  # Allow manual trigger
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         id: check
         run: |
           # Get commits that exist in upstream but not in our fork
-          NEW_COMMITS=$(git log HEAD..upstream/18.0 --oneline 2>/dev/null || echo "")
+          NEW_COMMITS=$(git log HEAD..upstream/19.0 --oneline 2>/dev/null || echo "")
           
           if [ -n "$NEW_COMMITS" ]; then
             echo "has_updates=true" >> $GITHUB_OUTPUT
@@ -71,8 +71,8 @@ jobs:
             
             3. **Merge upstream changes:**
                \`\`\`bash
-               git merge upstream/18.0
-               # Or use rebase: git rebase upstream/18.0
+               git merge upstream/19.0
+               # Or use rebase: git rebase upstream/19.0
                \`\`\`
             
             4. **Resolve conflicts (if any) and push:**
